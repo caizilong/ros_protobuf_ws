@@ -1,0 +1,98 @@
+# ROS specific files and directories
+devel/
+build/
+install/
+logs/
+*.log
+
+# Catkin workspace files
+.catkin_workspace
+.catkin_tools/
+
+# Build and compilation artifacts
+*.o
+*.so
+*.a
+*.dylib
+*.lib
+*.dll
+*.exe
+*.out
+*.app
+*.ilk
+*.pdb
+*.manifest
+*.class
+
+# CMake files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+CMakeScripts/
+Testing/
+CTestTestfile.cmake
+cmake-build-*/
+compile_commands.json
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Debug and release directories
+Debug/
+Release/
+RelWithDebInfo/
+MinSizeRel/
+
+# ROS message generation files (uncomment if you want to exclude them)
+# msg_gen/
+# srv_gen/
+# action_gen/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.pyc.*
+
+# ROS log files
+rosout.log
+/rosout.log.*
+
+# Temporary files
+*.tmp
+*.temp
+*~
+
+# Backup files
+*.bak
+*.backup
+
+# Environment files
+.env
+.venv
+
+# Ignore compiled protobuf files
+*.pb.cc
+*.pb.h
+*_pb2.py
+
+# ROS-specific generated files
+*/msg/_*
+*/srv/_*
+*/action/_*

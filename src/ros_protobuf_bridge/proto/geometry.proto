@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package ros_protobuf_bridge.proto;
+
+message Vector3 {
+    double x = 1;
+    double y = 2;
+    double z = 3;
+}
+
+message Quaternion {
+    double x = 1;
+    double y = 2;
+    double z = 3;
+    double w = 4;
+}
+
+message Pose {
+    Vector3 position = 1;
+    Quaternion orientation = 2;
+}
+
+message Twist {
+    Vector3 linear = 1;
+    Vector3 angular = 2;
+}
+
+message Transform {
+    Vector3 translation = 1;
+    Quaternion rotation = 2;
+}

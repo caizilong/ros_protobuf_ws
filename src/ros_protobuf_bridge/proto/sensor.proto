@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package ros_protobuf_bridge.proto;
+
+message Point32 {
+    float x = 1;
+    float y = 2;
+    float z = 3;
+}
+
+message PointCloud2 {
+    uint64 stamp = 1;
+    string frame_id = 2;
+    uint32 height = 3;
+    uint32 width = 4;
+    repeated PointField fields = 5;
+    bool is_bigendian = 6;
+    uint32 point_step = 7;
+    uint32 row_step = 8;
+    bytes data = 9;
+    bool is_dense = 10;
+}
+
+message PointField {
+    string name = 1;
+    uint32 offset = 2;
+    uint32 datatype = 3;
+    uint32 count = 4;
+}
+
+message LaserScan {
+    uint64 stamp = 1;
+    string frame_id = 2;
+    float angle_min = 3;
+    float angle_max = 4;
+    float angle_increment = 5;
+    float time_increment = 6;
+    float scan_time = 7;
+    float range_min = 8;
+    float range_max = 9;
+    repeated float ranges = 10;
+    repeated float intensities = 11;
+}

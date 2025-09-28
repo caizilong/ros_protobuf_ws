@@ -1,0 +1,4 @@
+<launch>
+    <node name="protobuf_publisher" pkg="ros_protobuf_bridge" type="protobuf_publisher" output="screen"/>
+    <node name="protobuf_subscriber" pkg="ros_protobuf_bridge" type="protobuf_subscriber" output="screen"/>
+</launch>

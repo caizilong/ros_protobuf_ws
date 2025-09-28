@@ -1,0 +1,33 @@
+# RosProtobufBridgeConfig.cmake.in
+# ROS Protobuf Bridge配置文件模板
+
+@PACKAGE_INIT@
+
+# 版本信息
+set(RosProtobufBridge_VERSION "@PROJECT_VERSION@")
+
+# 组件列表
+set(RosProtobufBridge_COMPONENTS geometry sensor camera)
+
+# 查找依赖
+include(CMakeFindDependencyMacro) 
+find_dependency(Protobuf REQUIRED)
+
+# 包含目录和库
+set(RosProtobufBridge_INCLUDE_DIRS "@PACKAGE_CMAKE_INSTALL_INCLUDEDIR@")
+set(RosProtobufBridge_LIBRARIES "@PACKAGE_CMAKE_INSTALL_LIBDIR@/libros_protobuf_bridge@CMAKE_SHARED_LIBRARY_SUFFIX@")
+set(RosProtobufBridge_CMAKE_DIR "@PACKAGE_CMAKE_INSTALL_DATADIR@/ros_protobuf_bridge/cmake")
+
+# 检查文件是否存在
+check_required_components(RosProtobufBridge)
+
+# 包含目标定义
+if(NOT TARGET RosProtobufBridge::ros_protobuf_bridge)
+    include("${CMAKE_CURRENT_LIST_DIR}/RosProtobufBridgeTargets.cmake")
+endif()
+
+# 包含工具函数
+include("${CMAKE_CURRENT_LIST_DIR}/RosProtobufBridgeUtils.cmake")
+
+# 设置找到标志
+set(RosProtobufBridge_FOUND TRUE)

@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package ros_protobuf_bridge.proto;
+
+// 相机图像消息
+message Image {
+    uint64 stamp = 1;               // 时间戳
+    string frame_id = 2;            // 坐标系ID
+    uint32 height = 3;              // 图像高度
+    uint32 width = 4;               // 图像宽度
+    string encoding = 5;            // 图像编码格式 (e.g., "rgb8", "bgr8", "mono8")
+    uint32 is_bigendian = 6;        // 字节序 (0=little endian, 1=big endian)
+    uint32 step = 7;                // 每行的字节数
+    bytes data = 8;                 // 图像数据
+}
+
+// 相机内参信息
+message CameraInfo {
+    uint64 stamp = 1;               // 时间戳
+    string frame_id = 2;            // 坐标系ID
+    uint32 height = 3;              // 图像高度
+    uint32 width = 4;               // 图像宽度
+    string distortion_model = 5;    // 畸变模型 (e.g., "plumb_bob")
+    repeated double d = 6;          // 畸变参数 [k1, k2, t1, t2, k3]
+    repeated double k = 7;          // 相机内参矩阵 K (3x3, 按行存储)
+    repeated double r = 8;          // 旋转矩阵 R (3x3)
+    repeated double p = 9;          // 投影矩阵 P (3x4)
+    uint32 binning_x = 10;          // x方向分箱
+    uint32 binning_y = 11;          // y方向分箱
+    RegionOfInterest roi = 12;      // 感兴趣区域
+}
+
+// 感兴趣区域
+message RegionOfInterest {
+    uint32 x_offset = 1;            // x偏移
+    uint32 y_offset = 2;            // y偏移
+    uint32 height = 3;              // 高度
+    uint32 width = 4;               // 宽度
+    bool do_rectify = 5;            // 是否进行矫正
+}
+
+// 压缩图像消息
+message CompressedImage {
+    uint64 stamp = 1;               // 时间戳
+    string frame_id = 2;            // 坐标系ID
+    string format = 3;              // 图像格式 (e.g., "jpeg", "png")
+    bytes data = 4;                 // 压缩后的图像数据
+}

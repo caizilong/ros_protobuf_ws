@@ -1,0 +1,28 @@
+cmake_minimum_required(VERSION 3.0.2)
+project(ros_protobuf_bridge_test)
+
+set(CMAKE_CXX_STANDARD 14)
+
+# 仅查找Protobuf
+find_package(Protobuf REQUIRED)
+include_directories(${PROTOBUF_INCLUDE_DIRS})
+
+# 包含头文件目录
+include_directories(
+  include
+  ${CMAKE_CURRENT_BINARY_DIR}
+)
+
+# 生成Protobuf文件
+file(GLOB_RECURSE PROTO_FILES "proto/*.proto")
+protobuf_generate_cpp(PROTO_SRCS PROTO_HDRS ${PROTO_FILES})
+
+# 测试生成的Protobuf文件
+add_executable(test_protobuf_generation
+  test_protobuf.cpp
+  ${PROTO_SRCS}
+)
+
+target_link_libraries(test_protobuf_generation
+  ${PROTOBUF_LIBRARIES}
+)

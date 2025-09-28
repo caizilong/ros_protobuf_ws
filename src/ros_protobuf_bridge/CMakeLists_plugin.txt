@@ -1,0 +1,46 @@
+cmake_minimum_required(VERSION 3.0.2)
+project(ros_protobuf_bridge_plugin VERSION 1.0.0)
+
+set(CMAKE_CXX_STANDARD 14)
+
+# 插件化构建选项
+option(BUILD_AS_PLUGIN "Build as a plugin for other projects" ON)
+option(INSTALL_CMAKE_FILES "Install CMake configuration files" ON)
+
+# 查找Protobuf（插件模式的核心依赖）
+find_package(Protobuf REQUIRED)
+include_directories(${PROTOBUF_INCLUDE_DIRS})
+
+# 包含头文件目录
+include_directories(
+  include
+  ${CMAKE_CURRENT_BINARY_DIR}
+)
+
+# 生成Protobuf文件
+file(GLOB_RECURSE PROTO_FILES "proto/*.proto")
+protobuf_generate_cpp(PROTO_SRCS PROTO_HDRS ${PROTO_FILES})
+
+# 创建库
+add_library(ros_protobuf_bridge
+  src/bridge_base.cpp
+  src/message_converter.cpp
+  ${PROTO_SRCS}
+)
+
+target_link_libraries(ros_protobuf_bridge
+  ${PROTOBUF_LIBRARIES}
+)
+
+# 设置库属性
+set_target_properties(ros_protobuf_bridge PROPERTIES
+    VERSION ${PROJECT_VERSION}
+    SOVERSION 1
+    PUBLIC_HEADER "include/ros_protobuf_bridge/message_converter.hpp;include/ros_protobuf_bridge/bridge_base.hpp;include/ros_protobuf_bridge/utils.hpp"
+)
+
+# 测试可执行文件
+add_executable(test_protobuf_generation test_protobuf.cpp ${PROTO_SRCS})
+target_link_libraries(test_protobuf_generation ${PROTOBUF_LIBRARIES})
+
+message(STATUS "ROS Protobuf Bridge Plugin build completed")
